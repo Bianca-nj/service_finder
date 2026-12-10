@@ -1,0 +1,767 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #007BFF;
+    padding: 15px 20px;
+    color: white;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #ffd700; /* Gold color */
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3); /* Adds a subtle shadow */
+    font-family: 'Poppins', sans-serif; /* Use Google Font */
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links li {
+    display: inline;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: red;
+}
+
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: url('banner.jpg') no-repeat center center/cover;
+    color: black;
+}
+
+.hero h1 {
+    font-size: 2.5em;
+    font-weight: bold;
+}
+
+.hero p {
+    font-size: 1.2em;
+    margin: 10px 0;
+}
+
+.btn {
+    background: #ffd700;
+    color: black;
+    padding: 10px 20px;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.btn-alt {
+    background: #007BFF;
+    color: white;
+}
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 200px; /* adjust as needed */
+    display: none;
+    background: white;
+    list-style: none;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+
+.dropdown-menu li a {
+    color: black;
+    padding: 12px;
+    display: block;
+}
+
+/* Show dropdown when the active class is added */
+.dropdown.active .dropdown-menu {
+    display: block;
+}
+
+/* Highlight the active menu item */
+.dropdown.active > a {
+    background: #ffd700;
+    color: black;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* Services Section */
+.services {
+    text-align: center;
+    padding: 50px 20px;
+    background: #fff;
+}
+
+.service-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    max-width: 1100px;
+    width: 100%;
+    height: 500px;
+    margin: 50px auto;
+    background: linear-gradient(to right, #3a1c71, #d76d77, #ffaf7b);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+/* Slider */
+.slider-wrapper {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+}
+.service-slider {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    transition: transform 0.5s ease-in-out;
+    width: 120%;
+    padding: 20px 0;
+    
+}
+
+.service-item {
+    min-width: 45%;
+    box-sizing: border-box;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    border-radius: 15px;
+    text-align: center;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.service-item:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.service-item img {
+    width: 180px;
+    height: 180px;
+    display: block;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    border: 5px solid #007BFF;
+    transition: transform 0.3s ease-in-out;
+}
+
+.service-item:hover img {
+    transform: rotate(10deg) scale(1.1);
+}
+
+.service-item p {
+    font-size: 1.4em;
+    font-weight: bold;
+    text-align: center;
+    color: #222;
+}
+
+.service-item .btn {
+    margin-top: 15px;
+    background: #007BFF;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: 0.3s;
+}
+
+.service-item .btn:hover {
+    background: #0056b3;
+}
+
+/* Arrows for slider */
+#prevBtn, #nextBtn {
+    background-color: #007BFF;
+    color: white;
+    font-size: 2em;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 10;
+}
+
+#prevBtn {
+    left: 10px;
+    
+}
+
+#nextBtn {
+    right: 10px;
+}
+
+#prevBtn:hover, #nextBtn:hover {
+    background-color: #0056b3;
+}
+
+/*Functionality*/
+.how-it-works {
+    text-align: center;
+    padding: 50px;
+    background: #f4f4f4;
+}
+
+.steps {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.step {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.testimonials {
+    text-align: center;
+    padding: 50px;
+    background: #007BFF;
+    color: white;
+}
+
+.testimonial {
+    background: white;
+    color: black;
+    padding: 20px;
+    margin: 10px auto;
+    width: 60%;
+    border-radius: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: black;
+    color: white;
+}
+
+footer a {
+    color: #ffd700;
+    text-decoration: none;
+}
+
+
+/* Login and Signup Pages */
+.login-container,
+.signup-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, #dbeeff, #a8d5ff);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Faint background watermark */
+.login-container::before,
+.signup-container::before {
+    content: "HOME SERVICE FINDER     HOME SERVICE FINDER";
+    position: absolute;
+    width: 150%;
+    font-size: 3em;
+    font-weight: bold;
+    color: rgba(0, 123, 255, 0.07);
+    transform: rotate(-25deg);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.login-container h1,
+.signup-container h1,
+.login-container p,
+.signup-container p,
+.login-container form,
+.signup-container form,
+.login-container > button,
+.signup-container > button {
+    position: relative;
+    z-index: 1;
+}
+
+.login-container h1,
+.signup-container h1 {
+    color: #0056b3;
+    margin-bottom: 20px;
+}
+
+.login-container form,
+.signup-container form {
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.login-container input,
+.signup-container input,
+.signup-container select,
+.signup-container textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 1em;
+    outline: none;
+}
+
+.login-container input:focus,
+.signup-container input:focus,
+.signup-container select:focus,
+.signup-container textarea:focus {
+    border-color: #007BFF;
+}
+
+.login-container form button,
+.signup-container form button {
+    padding: 12px;
+    background: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+.login-container form button:hover,
+.signup-container form button:hover {
+    background: #0056b3;
+}
+
+.login-container p,
+.signup-container p {
+    margin: 15px 0;
+}
+
+.login-container p button,
+.signup-container p button,
+.login-container > button,
+.signup-container > button {
+    border: none;
+    background: none;
+    color: #0056b3;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.login-container > button,
+.signup-container > button {
+    margin-top: 10px;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 200px;
+    display: none;
+    background: white;
+    list-style: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.dropdown.active .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 12px;
+    color: black;
+    font-size: 1em;
+}
+
+.dropdown-menu li a:hover {
+    background: #ffd700;
+    color: black;
+}
+
+/* buyer dashbord */
+
+/* BUYER DASHBOARD */
+
+.buyer-dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f4f4;
+  color: #111;
+  font-family: Arial, sans-serif;
+}
+
+/* Sidebar */
+.buyer-sidebar {
+  width: 260px;
+  min-width: 260px;
+  min-height: 100vh;
+  background: #06264a;
+  color: white;
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: width 0.3s ease;
+}
+
+.buyer-sidebar.closed {
+  display: none;
+}
+
+.buyer-sidebar h2 {
+  color: #ffd400;
+  font-size: 25px;
+  text-align: left;
+  margin-bottom: 35px;
+}
+
+.buyer-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 8px;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+.buyer-sidebar nav button,
+.buyer-sidebar .logout-button {
+  width: 100%;
+  padding: 13px 15px;
+  background: transparent;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.buyer-sidebar nav button:hover,
+.buyer-sidebar nav button.active,
+.buyer-sidebar .logout-button:hover {
+  background: #087bf5;
+}
+
+/* Main area */
+.buyer-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.buyer-main.expanded {
+  width: 100%;
+}
+
+/* Topbar */
+.buyer-header {
+  min-height: 85px;
+  background: white;
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+}
+
+.buyer-header h1 {
+  font-size: 22px;
+  white-space: nowrap;
+}
+
+.buyer-header > button {
+  border: none;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.buyer-header input {
+  flex: 1;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 11px 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+/* Avatar dropdown */
+.profile-menu {
+  position: relative;
+}
+
+.profile-menu > button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #087bf5;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.profile-dropdown {
+  position: absolute;
+  right: 0;
+  top: 48px;
+  width: 150px;
+  background: white;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  z-index: 10;
+}
+
+.profile-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.profile-dropdown button:hover {
+  background: #f0f0f0;
+}
+
+/* Content */
+.buyer-content {
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.buyer-content section {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  min-height: 200px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.buyer-content h2 {
+  margin-bottom: 22px;
+  font-size: 23px;
+}
+
+/* Service cards */
+.services-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.service-card {
+  background: #f4f4f4;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e5e5e5;
+}
+
+.service-card h3 {
+  margin-bottom: 12px;
+  color: #087bf5;
+}
+
+.service-card p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+@media (max-width: 768px) {
+  .buyer-sidebar {
+    width: 220px;
+    min-width: 220px;
+  }
+
+  .buyer-header {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .buyer-header h1 {
+    font-size: 17px;
+  }
+
+  .buyer-content {
+    padding: 20px 15px;
+  }
+}
+
+.sidebar-welcome {
+  color: #dce6f2;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+
+/* seller dashbboard */
+
+.buyer-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 650px;
+}
+
+.buyer-content form input,
+.buyer-content form textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+  outline: none;
+}
+
+.buyer-content form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.buyer-content form input:focus,
+.buyer-content form textarea:focus {
+  border-color: #087bf5;
+}
+
+.buyer-content form button {
+  width: fit-content;
+  padding: 12px 25px;
+  background: #087bf5;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.buyer-content form button:hover {
+  background: #06264a;
+}
+
+/* SELLER HEADER */
+.seller-header .profile-menu {
+  margin-left: auto;
+}
+
+
+/* Messaging inbox */
+
+.unread-badge {
+    display: inline-block;
+    background-color: #e53935;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 9px;
+    border-radius: 20px;
+    margin-left: 8px;
+}
+
+.conversation-card {
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    padding: 18px;
+    background: white;
+    color: #333;
+}
+
+.conversation-card:hover {
+    border-color: #087bf5;
+    background-color: #f8fbff;
+}
+
+.conversation-window {
+    margin-top: 25px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.messages-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.conversation-window textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
